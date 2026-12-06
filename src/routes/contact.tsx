@@ -1,0 +1,8 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {z} from 'zod';
+import {useSuspenseQuery} from '@tanstack/react-query';
+import {Shell,PageIntro} from '@/features/nova/shared';
+import {catalogueOptions,pageHead} from '@/features/nova/data';
+import {QuoteForm} from '@/features/nova/quote-form';
+export const Route=createFileRoute('/contact')({validateSearch:z.object({model:z.string().optional()}),loader:({context})=>context.queryClient.ensureQueryData(catalogueOptions),head:()=>pageHead('Contact & Quotations','Tell NOVA about your capsule home project and request a personalized quotation.'),component:Contact});
+function Contact(){const {model}=Route.useSearch();const {data:{settings}}=useSuspenseQuery(catalogueOptions);return <Shell><PageIntro eyebrow="LET’S CREATE SOMETHING EXTRAORDINARY" title="Your vision. Our next conversation." description="A personal retreat, a new destination or a place to call home. Tell us what you have in mind."/><div className="content-wrap contact-layout"><QuoteForm {...(model?{model}:{})}/><aside className="designer-panel"><h2>A thoughtful beginning.</h2><p className="notice">Every project starts with understanding your space, location and needs. Your quotation will confirm specifications, inclusions, site requirements and delivery.</p>{settings.email&&<p className="mt-6">{settings.email}</p>}{settings.phone&&<p>{settings.phone}</p>}<div className="process"><div><span>01</span><h3>Share your vision</h3></div><div><span>02</span><h3>Explore the options</h3></div><div><span>03</span><h3>Review your quote</h3></div><div><span>04</span><h3>Make it yours</h3></div></div></aside></div></Shell>;}

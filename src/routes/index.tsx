@@ -1,23 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { ArrowRight, ArrowUpRight, Box, SlidersHorizontal, Sun, ShieldCheck, Wifi, Truck, ChevronDown, Check } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { catalogueOptions,pageHead } from '@/features/nova/data';
+import { Shell, ModelCard, photos, interiorPhotos } from '@/features/nova/shared';
+export const Route=createFileRoute('/')({loader:({context})=>context.queryClient.ensureQueryData(catalogueOptions),head:()=>pageHead('Future Living. Anywhere.','Discover futuristic capsule houses, luxury modular homes and intelligent portable living. Design your NOVA capsule home.'),component:Home});
+function Home(){const {data:{products}}=useSuspenseQuery(catalogueOptions);return <Shell><section className="hero"><img className="hero-image" src={photos[0]?.url} alt="Futuristic metallic capsule home overlooking the ocean"/><div className="hero-shade"/><div className="hero-content"><div className="eyebrow"><span/> THE NEXT GENERATION OF HOMES</div><h1>NOVA<br/><em>Capsule Homes.</em></h1><p>Intelligent design. Extraordinary freedom.<br/>Discover beautifully engineered capsule homes<br className="desktop-break"/> for wherever life takes you.</p><div className="hero-buttons"><Button asChild size="lg"><Link to="/models">Explore Our Models <ArrowUpRight/></Link></Button><Button asChild size="lg" variant="outline"><Link to="/customize">Customize Your Home <ArrowRight/></Link></Button></div><Link to="/contact" className="hero-quote">Have a vision? Request a quote <ArrowUpRight size={15}/></Link></div><div className="hero-bottom"><span><span className="status-dot"/> FUTURE LIVING. ANYWHERE.</span><span className="hero-location">01 / COASTAL RETREAT <span>CONCEPT DESIGN</span></span><a href="#discover" aria-label="Discover capsule living"><ChevronDown/></a></div></section><section className="advantages" id="discover"><div className="advantages-label">A new way<br/><strong>to call it home.</strong></div>{[[Box,'Pre-assembled','Ready for your next chapter'],[SlidersHorizontal,'Made for you','Customizable living spaces'],[Sun,'Solar compatible','Designed for a lighter footprint'],[Wifi,'Connected living','Smart technology options']].map(([Icon,title,sub])=>{const I=Icon as typeof Box;return <div key={String(title)} className="advantage"><I/><h3>{String(title)}</h3><p>{String(sub)}</p></div>;})}</section><section className="section"><div className="section-heading"><div><div className="eyebrow">THE NOVA COLLECTION</div><h2>Small footprint.<br/><span>Extraordinary possibilities.</span></h2></div><div><p>From a personal retreat to a destination stay,<br/>find a space that feels like you.</p><Link className="text-link" to="/models">View all models <ArrowUpRight size={17}/></Link></div></div><div className="model-grid">{products.filter(p=>['studio','luxury','resort'].includes(p.id)).map((p,i)=><ModelCard key={p.id} product={p} index={i}/>)}</div><p className="fine-print">Proposed model collection. Images show design concepts; specifications and inclusions are confirmed during consultation.</p></section><section className="interior-band"><div className="interior-image"><img src={interiorPhotos[1]?.url} alt="Supplied capsule kitchen and dining interior" loading="lazy"/><span className="image-badge">THE INSIDE STORY · DESIGN CONCEPT</span></div><div className="interior-content"><div className="eyebrow">BEAUTIFULLY CONSIDERED</div><h2>Outside the ordinary.<br/>Inside your comfort zone.</h2><p>Panoramic light. Thoughtful details. Your own quiet corner of the world. Explore interiors that make every square metre feel exceptional.</p><div className="interior-options"><span><Check/> Ambient lighting options</span><span><Check/> Personalized finishes</span><span><Check/> Integrated storage</span></div><Button asChild variant="outline"><Link to="/interiors">Discover the interiors <ArrowUpRight/></Link></Button></div></section><section className="section"><div className="section-heading"><div><div className="eyebrow">ENGINEERED FOR POSSIBILITY</div><h2>Considered from the ground up.</h2></div><Link to="/technology" className="text-link">Explore the technology <ArrowUpRight size={18}/></Link></div><div className="engineering-grid">{[[ShieldCheck,'A resilient foundation','Galvanized steel framing and insulated walls. Verified technical ratings available on request.'],[Sun,'A more mindful footprint','Solar-compatible design and optional energy systems to suit your location.'],[Truck,'A world of destinations','Pre-assembled construction with site-specific transportation and installation planning.']].map(([Icon,title,copy])=>{const I=Icon as typeof Box;return <div key={String(title)}><I/><h3>{String(title)}</h3><p>{String(copy)}</p></div>;})}</div></section><section className="closing-cta"><div className="eyebrow">YOUR SPACE. YOUR POSSIBILITIES.</div><h2>Your next chapter<br/>starts with NOVA.</h2><Button asChild size="lg"><Link to="/customize">Design Your Home <ArrowUpRight/></Link></Button></section></Shell>;}
