@@ -31,6 +31,7 @@ use the editor.
 
 ## Application architecture
 - Keep catalogue and settings in Cloud-backed shared query options; public SSR uses a publishable client so only published safe content reaches visitors.
+- Public site-settings reads must be restricted to the main website record; other records and all writes remain admin-only so internal settings cannot leak.
 - Keep quotation intake server-validated and customer records owner-scoped; admin writes require database roles, never browser state.
 - Use a multi-angle concept image viewer until approved 3D assets exist; do not imply image rotation is a 3D walkthrough.
 - Calculate estimates only from configured currency rates and preserve missing values as quote-required, never zero-cost assumptions.

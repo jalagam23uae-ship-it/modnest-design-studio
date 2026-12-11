@@ -8,6 +8,13 @@
       "when": 1796535414090,
       "tag": "0000_nova_catalogue_and_customer_journey",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797005218873,
+      "tag": "0001_restrict_public_site_settings",
+      "breakpoints": true
     }
   ]
 }
