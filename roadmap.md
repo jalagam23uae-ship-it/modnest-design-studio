@@ -1,10 +1,11 @@
 # NOVA website
-- [ ] Premium homepage, catalogue, product detail and image galleries
-- [ ] Nine-step designer, comparison, configured-only pricing and quotation submission
-- [ ] Supporting public pages, technology, sustainability estimator and FAQ
-- [ ] Customer authentication, profiles, saved configurations and enquiry history
-- [ ] Secure admin product, branding and lead management
-- [ ] Verify customer-to-admin journey and responsive layouts
-- [ ] Sales email, actual contact details, verified specifications and authorized product media: awaiting owner content/service setup
+- [x] Premium homepage, catalogue, product detail and image galleries
+- [x] Nine-step designer, comparison, configured-only pricing and quotation submission
+- [x] Supporting public pages, technology, sustainability estimator and FAQ
+- [x] Customer authentication, profiles, saved configurations and enquiry history
+- [x] Secure admin product, branding and lead management
+- [x] Verify customer-to-admin journey and responsive layouts
+- [x] Incorporate newly supplied catalogue and interior images
 
-- [ ] Incorporate newly supplied catalogue and interior images
+- [ ] Sales email, actual contact details, verified specifications and authorized product media: awaiting owner content/service setup
+- [ ] Owner-approved prices and site rates configured in administration (everything else shows "Quote required")
